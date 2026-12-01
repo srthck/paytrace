@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paytrace-global"
+version = "2.0.0"
+description = "Payment data pipeline whose data-quality claims are measured against injected ground truth"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = [
+  "data-engineering",
+  "data-quality",
+  "payments",
+  "iso20022",
+  "upi",
+  "fault-injection",
+  "sanctions-screening",
+  "medallion-architecture",
+]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Database",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+  "lxml>=5.0,<6",
+  "pandas>=2.0,<3",
+  "pydantic>=2.0,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9"]
+postgres = ["psycopg[binary]>=3.1,<4"]
+
+[project.scripts]
+paytrace = "paytrace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["error::SyntaxWarning"]

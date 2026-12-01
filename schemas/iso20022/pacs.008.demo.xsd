@@ -1,0 +1,42 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:paytrace:pacs.008:v1"
+           xmlns="urn:paytrace:pacs.008:v1"
+           elementFormDefault="qualified">
+  <xs:element name="Document">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="FIToFICstmrCdtTrf">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="GrpHdr">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MsgId" type="xs:string"/>
+                    <xs:element name="CreDtTm" type="xs:dateTime"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="CdtTrfTxInf" maxOccurs="1">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="PmtId">
+                      <xs:complexType>
+                        <xs:sequence><xs:element name="EndToEndId" type="xs:string"/></xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="IntrBkSttlmAmt">
+                      <xs:complexType><xs:simpleContent><xs:extension base="xs:decimal"><xs:attribute name="Ccy" use="required" type="xs:string"/></xs:extension></xs:simpleContent></xs:complexType>
+                    </xs:element>
+                    <xs:element name="Dbtr"><xs:complexType><xs:sequence><xs:element name="Nm" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+                    <xs:element name="Cdtr"><xs:complexType><xs:sequence><xs:element name="Nm" type="xs:string"/></xs:sequence></xs:complexType></xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
+
